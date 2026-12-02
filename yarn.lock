@@ -3469,11 +3469,11 @@ __metadata:
   linkType: hard
 
 "marked@npm:^18.0.14":
-  version: 18.0.14
-  resolution: "marked@npm:18.0.14"
+  version: 18.4.0
+  resolution: "marked@npm:18.4.0"
   bin:
     marked: bin/marked.js
-  checksum: 10/d97c79d605ef9f786a379fc86893421f9598f7f05a8e837206279b3a50e9e1f3666769876ea7d8b58b378325da47d2d63758f9d28347440ae25feefbfcf2aeac
+  checksum: 10/c88869e5f9f1f698fe6fc6582e22e364d842bf37adbcde9b32df699ea7dac54f84fde66e05515b74607ab186d054863c214aee469c56f0af2767fe1f388e0e0b
   languageName: node
   linkType: hard
 
