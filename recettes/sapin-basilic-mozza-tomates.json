@@ -1,6 +1,6 @@
 {
-    "title": "Sapin salé basilic-mozzarella-tomates",
-    "slug": "sapin-sale-basilic-mozzarella-tomates",
+    "title": "Sapin Basilic Mozza Tomates",
+    "slug": "sapin-basilic-mozza-tomates",
     "private": false,
     "draft": true,
     "toppings": [
@@ -10,8 +10,8 @@
             "name": "Farine"
         },
         {
-            "quantity": "9",
-            "unit": "g",
+            "quantity": "1",
+            "unit": "sachet",
             "name": "Levure chimique"
         },
         {
@@ -30,7 +30,7 @@
             "name": "Huile d'olive"
         },
         {
-            "quantity": "115",
+            "quantity": "125",
             "unit": "g",
             "name": "Mozzarella"
         },
@@ -40,7 +40,7 @@
             "name": "Tomates séchées"
         },
         {
-            "quantity": "1",
+            "quantity": "1 petite",
             "unit": "c-à-s",
             "name": "Basilic"
         }
@@ -70,13 +70,28 @@
             "name": "Plaque Aluminium perforée 40 x 30 cm",
             "picture": "https://boutique.guydemarle.com/2202-nq_social_share/plaque-aluminium-perforee-40-x-30-cm-guy-demarle.jpg",
             "url": "https://boutique.guydemarle.com/plaque-de-cuisson-pour-four-et-plaque-a-patisserie/665-plaque-aluminium-perforee-40-x-30-cm-guy-demarle.html"
+        },
+        {
+            "name": "Toile de cuisson 40 x 30 cm",
+            "picture": "https://boutique.guydemarle.com/12034-small_default/toile-de-cuisson-en-silicone-40-x-30-cm.jpg",
+            "url": "https://boutique.guydemarle.com/toiles-et-tapis-de-cuisson/4508-toile-de-cuisson-en-silicone-40-x-30-cm.html"
+        },
+        {
+            "name": "Grande Maryse pâtissière",
+            "picture": "https://boutique.guydemarle.com/17264-small_default/grande-maryse-patissiere-en-silicone.jpg",
+            "url": "https://boutique.guydemarle.com/accessoires-de-cuisine/8600-grande-maryse-patissiere-en-silicone.html"
+        },
+        {
+            "name": "Lot de 2 mini-spatules",
+            "picture": "https://boutique.guydemarle.com/2224-small_default/lot-de-2-mini-spatules-silicone-guy-demarle.jpg",
+            "url": "https://boutique.guydemarle.com/accessoires-de-cuisine/677-lot-de-2-mini-spatules-silicone-guy-demarle.html"
         }
     ],
-    "steps": "1. Préchauffer votre four à 180°C.\n2. Poser votre moule sur une plaque aluminium perforée.\n3. Fouetter les œufs avec le lait et l'huile d'olive.\n4. Ajouter la farine et la levure puis la mozzarella en dés, les tomates et le basilic.\n5. Verser la préparation dans le moule (environ 680 g ; le moule contient 100 cl).\n6. Taper la plaque sur le plan de travail pour égaliser la pâte.\n7. Enfourner à 180°C pendant 33-38 min (suivant votre four).\n8. Laisser refroidir avant de démouler.",
-    "for": "7",
-    "preptime": "15",
+    "steps": "1. Préchauffer votre four à 180°C.\n2. Poser votre moule sur une plaque aluminium perforée.\n3. Dans un cul de poule, fouetter les œufs avec le lait et l'huile d'olive.\n4. Ajouter la farine et la levure puis mélanger au fouet.\n5. Ajouter la mozzarella coupée en dés, les tomates coupées en dés et le basilic et mélanger avec une maryse.\n6. Verser la préparation dans le moule, égaliser la surface à l'aide d’une petite spatule et insister bien sur l'étoile. \n7. Taper la plaque sur le plan de travail. Poser une toile de cuisson sur le moule.\n8. Enfourner à 180°C pendant 35 - 40 min (suivant votre four).\n9. Laisser refroidir avant de démouler.\n",
+    "for": "6",
+    "preptime": "10",
     "resttime": "0",
-    "cooktime": "33-38",
+    "cooktime": "35-40",
     "cover": "",
     "gallery": [],
     "mold": {
