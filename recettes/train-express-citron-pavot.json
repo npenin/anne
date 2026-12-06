@@ -2,7 +2,7 @@
     "title": "Train express Citron Pavot",
     "slug": "train-express-citron-pavot",
     "private": true,
-    "draft": true,
+    "draft": false,
     "toppings": [
         {
             "quantity": "4",
@@ -107,7 +107,7 @@
             "url": "https://boutique.guydemarle.com/epicerie-en-ligne/9310-arome-citron.html"
         }
     ],
-    "steps": "1. Préchauffer le four à 170 °C (chaleur tournante).\n2. Poser votre moule sur une plaque aluminium perforée. ​\n3. Dans un cul-de-poule, zester le citron et frotter le zeste dans le sucre du bout des doigts pendant 15 secondes pour libérer tous les arômes. ​\n4. Ajouter les œufs et fouetter vivement. \n5. Incorporer l’huile, les gouttes d'arôme citron, la crème fraîche et le jus de citron jusqu'à obtenir un mélange bien lisse. ​\n6. Ajouter la farine, la levure chimique et la pincée de sel en fouettant doucement jusqu'à obtenir une pâte homogène. \n7. Incorporer les graines de pavot et mélanger à l'aide d'une maryse. \n8. Verser la pâte dans le moule et tapoter légèrement la plaque sur le plan de travail pour bien faire descendre la pâte dans la cheminée et les roues. ​\n9. Poser une toile de cuisson et une plaque aluminium perforée par-dessus le moule pour obtenir une base plate.​\n10. Enfourner à 170 °C pendant 40 - 45 min. ​\n11. Laisser refroidir avant de démouler délicatement.\n",
+    "steps": "1. Préchauffer le four à 170 °C (chaleur tournante).\n2. Poser votre moule sur une plaque aluminium perforée. ​\n3. Dans un cul-de-poule, zester le citron et frotter le zeste dans le sucre du bout des doigts pendant 15 secondes pour libérer tous les arômes. ​\n4. Ajouter les œufs et fouetter vivement.\n5. Incorporer l’huile, les gouttes d'arôme citron, la crème fraîche et le jus de citron jusqu'à obtenir un mélange bien lisse. ​\n6. Ajouter la farine, la levure chimique et la pincée de sel en fouettant doucement jusqu'à obtenir une pâte homogène.\n7. Incorporer les graines de pavot et mélanger à l'aide d'une maryse.\n8. Verser la pâte dans le moule et tapoter légèrement la plaque sur le plan de travail pour bien faire descendre la pâte dans la cheminée et les roues. ​\n9. Poser une toile de cuisson et une plaque aluminium perforée par-dessus le moule pour obtenir une base plate.​\n10. Enfourner à 170 °C pendant 40 - 45 min. ​\n11. Laisser refroidir avant de démouler délicatement.\n",
     "for": "12",
     "preptime": "15",
     "resttime": "0",
