@@ -14,7 +14,7 @@ declare global
     var getRecipe: () => Recipe;
     var getRecipeWithBase64Images: () => Promise<Recipe>;
     var uploadPendingImages: (recipe: Recipe) => Promise<void>;
-    var commitRecipeRename: (oldFilepath: string, newFilepath: string, recipe: Recipe) => Promise<void>;
+    var commitRecipeRename: (oldFilepath: string, newFilepath: string, recipe: Recipe) => Promise<string>;
     var saveAsDraft: (recipe: Recipe) => Promise<void>;
     var addPrepStep: (focus: boolean) => HTMLLIElement;
     var addtoppings: (focus: boolean) => HTMLLIElement;
@@ -830,7 +830,7 @@ function saveLocally()
         .then(recipe => globalThis.saveLocally(recipe));
 }
 
-async function commitRecipeRename(oldFilepath: string, newFilepath: string, recipe: Recipe)
+async function commitRecipeRename(oldFilepath: string, newFilepath: string, recipe: Recipe): Promise<string>
 {
     const apiUrl = 'https://api.github.com/repos/npenin/anne';
     const headers = {
@@ -884,6 +884,50 @@ async function commitRecipeRename(oldFilepath: string, newFilepath: string, reci
     });
 
     await request('/git/refs/heads/master', 'PATCH', { sha: commit.sha });
+
+    return commit.sha;
+}
+
+type BuildResult = { state: 'success' | 'failure' | 'timeout'; url?: string; conclusion?: string };
+
+async function waitForBuild(sha: string, onStatus: (text: string) => void): Promise<BuildResult>
+{
+    const deadline = Date.now() + 10 * 60 * 1000;
+    const headers = {
+        accept: 'application/vnd.github+json',
+        authorization: 'Bearer ' + token,
+        'X-GitHub-Api-Version': '2022-11-28'
+    };
+
+    while (Date.now() < deadline)
+    {
+        try
+        {
+            const res = await fetch(
+                `https://api.github.com/repos/npenin/anne/actions/runs?head_sha=${sha}`,
+                { headers }
+            );
+
+            if (res.ok)
+            {
+                const run = (await res.json()).workflow_runs?.[0];
+
+                if (!run)
+                    onStatus('En attente du démarrage du build...');
+                else if (run.status === 'completed')
+                    return run.conclusion === 'success'
+                        ? { state: 'success', url: run.html_url }
+                        : { state: 'failure', url: run.html_url, conclusion: run.conclusion };
+                else
+                    onStatus(run.status === 'queued' ? 'Build en file d\'attente...' : 'Build en cours...');
+            }
+        }
+        catch { /* erreur réseau transitoire : on réessaie */ }
+
+        await new Promise(resolve => setTimeout(resolve, 3000));
+    }
+
+    return { state: 'timeout' };
 }
 
 async function uploadPendingImages(recipe: Recipe): Promise<Recipe>
@@ -1024,12 +1068,13 @@ globalThis.save = async function save()
     const renamed = !!originalFilepath && originalFilepath !== newFilepath;
     let create = false;
     let res: Response;
+    let commitSha: string | undefined;
 
     if (renamed)
     {
         try
         {
-            await commitRecipeRename(originalFilepath!, newFilepath, recipe);
+            commitSha = await commitRecipeRename(originalFilepath!, newFilepath, recipe);
             originalFilepath = newFilepath;
             res = new Response(null, { status: 200 });
         }
@@ -1147,55 +1192,99 @@ globalThis.save = async function save()
                 title: ''
             });
 
-            let timerInterval: number;
+            const target = filename.replace('.json', '/');
+            const redirect = () => location.replace(target);
 
             Swal.fire({
                 title: 'Recette enregistrée !',
-                html: 'Redirection vers la recette créée dans <b></b>s...',
-                timerProgressBar: true,
+                html: '<span id="build-status">Build en cours...</span>',
                 icon: 'success',
-                timer: 30000,
-
-                didOpen: () =>
-                {
-                    Swal.showLoading();
-
-                    const timer =
-                        Swal.getPopup().querySelector('b');
-
-                    timerInterval = setInterval(() =>
-                    {
-                        timer.textContent =
-                            `${Swal.getTimerLeft() / 1000}`;
-                    }, 1000);
-                },
-
-                willClose: () =>
-                {
-                    clearInterval(timerInterval);
-
-                    location.replace(
-                        filename
-                            .replace('.json', '/')
-                    );
-                }
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                showCancelButton: true,
+                cancelButtonText: 'Aller à la recette sans attendre',
+                didOpen: () => Swal.showLoading()
+            }).then((result: any) =>
+            {
+                if (result.dismiss === Swal.DismissReason.cancel)
+                    redirect();
             });
+
+            if (!commitSha)
+                commitSha = (await res.clone().json().catch(() => null))?.commit?.sha;
+
+            const build = commitSha
+                ? await waitForBuild(commitSha, text =>
+                {
+                    const el = document.getElementById('build-status');
+                    if (el) el.textContent = text;
+                })
+                : { state: 'timeout' } as BuildResult;
+
+            if (build.state === 'success')
+                redirect();
+            else
+                Swal.fire({
+                    title: build.state === 'failure' ? 'Le build a échoué' : 'Build non confirmé',
+                    icon: 'error',
+                    html: build.url
+                        ? `<a href="${build.url}" target="_blank" rel="noopener">Voir le build (${build.conclusion})</a>`
+                        : 'Impossible de suivre le build.',
+                    showCancelButton: true,
+                    confirmButtonText: 'Aller à la recette',
+                    cancelButtonText: 'Rester ici'
+                }).then((result: any) =>
+                {
+                    if (result.isConfirmed)
+                        redirect();
+                });
         }
         else
         {
             globalThis.saveLocally(null);
 
+            const restoreToolbar = () =>
+                delete (document.querySelector<HTMLElement>('.toolbar')!.style as any).display;
+
             Swal.fire({
                 title: 'Recette enregistrée !',
-                timer: 10000,
-                timerProgressBar: true,
+                html: '<span id="build-status">Build en cours...</span>',
                 icon: 'success',
-
-                willClose: () =>
-                {
-                    delete (document.querySelector<HTMLElement>('.toolbar')!.style as any).display;
-                }
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                showCancelButton: true,
+                cancelButtonText: 'Fermer sans attendre',
+                didOpen: () => Swal.showLoading(),
+                willClose: restoreToolbar
             });
+
+            commitSha = (await res.clone().json().catch(() => null))?.commit?.sha;
+
+            const build = commitSha
+                ? await waitForBuild(commitSha, text =>
+                {
+                    const el = document.getElementById('build-status');
+                    if (el) el.textContent = text;
+                })
+                : { state: 'timeout' } as BuildResult;
+
+            if (build.state === 'success')
+                Swal.fire({
+                    title: 'Recette publiée !',
+                    icon: 'success',
+                    timer: 5000,
+                    timerProgressBar: true,
+                    willClose: restoreToolbar
+                });
+            else
+                Swal.fire({
+                    title: build.state === 'failure' ? 'Le build a échoué' : 'Build non confirmé',
+                    icon: 'error',
+                    html: build.url
+                        ? `<a href="${build.url}" target="_blank" rel="noopener">Voir le build (${build.conclusion})</a>`
+                        : 'Impossible de suivre le build.',
+                    willClose: restoreToolbar
+                });
         }
 
         if ('Notification' in globalThis)
