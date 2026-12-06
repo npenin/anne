@@ -1,4 +1,5 @@
 import allmoules from './allmoules.js'
+import recettes from './recettes.js'
 
 const hiddenMoules = new Set([
     // Add mold names here to exclude them from the public molds list,
@@ -8,7 +9,9 @@ const hiddenMoules = new Set([
     'Borealia® - Turbine à glace & Yaourtière'
 ]);
 
-export default function moules()
+export default async function moules()
 {
-    return allmoules().then(m => m.filter(m => !hiddenMoules.has(m.name)));
+    // Only molds used by at least one public recipe; allmoules also includes private-only molds (ebooks).
+    const publicMolds = new Set((await recettes()).map(r => r.mold?.name));
+    return (await allmoules()).filter(m => publicMolds.has(m.name) && !hiddenMoules.has(m.name));
 };

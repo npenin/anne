@@ -1,5 +1,5 @@
 import { distinctStrings } from '@akala/core'
-import recettes from './recettes.js'
+import recettes from './allrecettes.js'
 
 export default async function allmoules()
 {

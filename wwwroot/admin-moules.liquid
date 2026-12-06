@@ -5,7 +5,7 @@ permalink: "/admin/moules/"
 mainContentTitle: Ebooks par moule
 ---
 <ul class="admin-mold-list">
-  {% for moule in moules %}
+  {% for moule in allmoules %}
     <li class="mold">
       <a href="/ebook/{{ moule.ebook }}-{{ moule.displayName|slugify}}/">
         <img src="{{ moule.picture }}" alt="{{ moule.displayName }}" />
