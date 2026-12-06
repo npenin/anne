@@ -1,8 +1,8 @@
 {
-    "title": "Pain d'épices du train",
-    "slug": "pain-d-epices-du-train",
-    "private": false,
-    "draft": true,
+    "title": "Train express pain d'épices",
+    "slug": "train-express-pain-d-epices",
+    "private": true,
+    "draft": false,
     "toppings": [
         {
             "quantity": "260",
@@ -100,11 +100,16 @@
             "name": "Balance de cuisine en inox",
             "picture": "https://boutique.guydemarle.com/9078-nq_social_share/balance-de-cuisine-alimentaire-electronique-en-inox.jpg",
             "url": "https://boutique.guydemarle.com/accessoires-de-cuisine/3392-balance-de-cuisine-alimentaire-electronique-en-inox.html"
+        },
+        {
+            "name": "Toile de cuisson 40 x 30 cm",
+            "picture": "https://boutique.guydemarle.com/12034-small_default/toile-de-cuisson-en-silicone-40-x-30-cm.jpg",
+            "url": "https://boutique.guydemarle.com/toiles-et-tapis-de-cuisson/4508-toile-de-cuisson-en-silicone-40-x-30-cm.html"
         }
     ],
-    "steps": "1. Préchauffer votre four à 180°C (chaleur tournante).\n2. Poser votre moule sur une plaque aluminium perforée.\n3. Dans une petite casserole, faire chauffer ensemble le lait, le miel et le beurre à feu doux.\n4. Mélanger doucement avec la spatule haute température jusqu'à ce que le beurre soit entièrement fondu et le mélange bien fluide. Retirer du feu et laisser tiédir quelques instants.\n5. Dans un cul-de-poule, verser la farine, la cassonade, le sachet de levure, les épices à pain d'épices, le sel et mélanger.\n6. Verser progressivement le mélange tiède (lait / miel / beurre) dans le cul-de-poule en fouettant au centre pour éviter les grumeaux.\n7. Incorporer l'œuf et fouetter énergiquement jusqu'à obtenir une pâte lisse et brillante.\n8. À l'aide de la râpe double parois, prélevez les zestes de l'orange bio directement au-dessus de la préparation.\n9. Mélanger une dernière fois à l'aide de la spatule double embouts pour bien répartir les zestes.\n10. Verser l'appareil dans le moule (environ 980 g ; le moule contient 139 cl) en veillant à bien remplir l'avant et l'arrière du train.\n11. Tapoter la plaque sur le plan de travail pour faire descendre la pâte dans la cheminée et les roues.\n12. Enfourner à 180°C pour 50 - 55 min (suivant votre four).\n13. Laisser refroidir avant de démouler.\n\n>💡***Astuces gourmandes :***\n>* Emballer dans du film alimentaire après refroidissement, il se conserve plusieurs jours sans sécher et gagne en moelleux le lendemain.\n>* À congeler sans problème et à décongeler 1 à 2 jours avant de le déguster.\n\n",
+    "steps": "1. Préchauffer votre four à 180°C (chaleur tournante).\n2. Poser votre moule sur une plaque aluminium perforée.\n3. Dans une petite casserole, faire chauffer ensemble le lait, le miel et le beurre à feu doux.\n4. Mélanger doucement avec la spatule haute température jusqu'à ce que le beurre soit entièrement fondu et le mélange bien fluide. Retirer du feu et laisser tiédir quelques instants.\n5. Dans un cul-de-poule, verser la farine, la cassonade, le sachet de levure, les épices à pain d'épices, le sel et mélanger.\n6. Verser progressivement le mélange tiède (lait / miel / beurre) dans le cul-de-poule en fouettant au centre pour éviter les grumeaux.\n7. Incorporer l'œuf et fouetter énergiquement jusqu'à obtenir une pâte lisse et brillante.\n8. À l'aide de la râpe double parois, prélevez les zestes de l'orange bio directement au-dessus de la préparation.\n9. Mélanger une dernière fois à l'aide de la spatule double embouts pour bien répartir les zestes.\n10. Verser l'appareil dans le moule.\n11. Tapoter la plaque sur le plan de travail pour faire descendre la pâte dans la cheminée et les roues. Poser une toile de cuisson sur le moule.\n12. Enfourner à 180°C pour 50 - 55 min (suivant votre four).\n13. Laisser refroidir avant de démouler.\n\n> 💡***Astuces gourmandes :***\n>\n> * Emballer dans du film alimentaire après refroidissement, il se conserve plusieurs jours sans sécher et gagne en moelleux le lendemain.\n> * À congeler sans problème et à décongeler 1 à 2 jours avant de le déguster.\n",
     "for": "12",
-    "preptime": "10",
+    "preptime": "15",
     "resttime": "0",
     "cooktime": "50-55",
     "cover": "",
