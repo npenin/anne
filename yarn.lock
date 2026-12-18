@@ -1209,22 +1209,22 @@ __metadata:
   linkType: hard
 
 "@rollup/plugin-commonjs@npm:^29.0.3":
-  version: 29.0.3
-  resolution: "@rollup/plugin-commonjs@npm:29.0.3"
+  version: 29.1.2
+  resolution: "@rollup/plugin-commonjs@npm:29.1.2"
   dependencies:
-    "@rollup/pluginutils": "npm:^5.0.1"
+    "@rollup/pluginutils": "npm:^5.6.0"
     commondir: "npm:^1.0.1"
     estree-walker: "npm:^2.0.2"
     fdir: "npm:^6.2.0"
     is-reference: "npm:1.2.1"
     magic-string: "npm:^0.30.3"
-    picomatch: "npm:^4.0.2"
+    picomatch: "npm:^4.0.4"
   peerDependencies:
-    rollup: ^2.68.0||^3.0.0||^4.0.0
+    rollup: ^2.68.0||^3.0.0||^4.0.0||^5.0.0
   peerDependenciesMeta:
     rollup:
       optional: true
-  checksum: 10/2331da36b60350f2c99e6deb175d8112e5986e8c48571d29b8f4c9aa20a228abf11142b6bd5facf708e5ee0f1284d01ac869283ebffe25e5e9b834caf985fb11
+  checksum: 10/812a72350f2b8e44d4285ac3da19b3dd1b95a2f55d5cc4d19282f14115bc21489671c536b11617e9f5858a553d2a9ecc347c219fe4e496a966b03a9384dcca14
   languageName: node
   linkType: hard
 
@@ -1274,6 +1274,22 @@ __metadata:
     rollup:
       optional: true
   checksum: 10/6c7dbab90e0ca5918a36875f745a0f30b47d5e0f45b42ed381ad8f7fed76b23e935766b66e3ae75375a42a80369569913abc8fd2529f4338471a1b2b4dfebaff
+  languageName: node
+  linkType: hard
+
+"@rollup/pluginutils@npm:^5.6.0":
+  version: 5.6.1
+  resolution: "@rollup/pluginutils@npm:5.6.1"
+  dependencies:
+    "@types/estree": "npm:^1.0.0"
+    estree-walker: "npm:^2.0.2"
+    picomatch: "npm:^4.0.4"
+  peerDependencies:
+    rollup: ^1.20.0||^2.0.0||^3.0.0||^4.0.0||^5.0.0
+  peerDependenciesMeta:
+    rollup:
+      optional: true
+  checksum: 10/31a10ee3d937e712772647c8503415d3f08ed92e3b0a4176850b93049cc952ad38c9609beb79b89ad2dfd58b465ad1a251b95177f74902688bb2545b68625af6
   languageName: node
   linkType: hard
 
